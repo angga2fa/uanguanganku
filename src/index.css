@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: only light;
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0;
+  letter-spacing: 0.015em;
+}
+
+/* Neobrutalism Surface & Hard-Offset Shadow Primitives */
+.nb-shadow-xs {
+  box-shadow: 2px 2px 0 0 #000000;
+}
+
+.nb-shadow-sm {
+  box-shadow: 3px 3px 0 0 #000000;
+}
+
+.nb-shadow {
+  box-shadow: 4px 4px 0 0 #000000;
+}
+
+.nb-shadow-lg {
+  box-shadow: 6px 6px 0 0 #000000;
+}
+
+.nb-card {
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 0 #000000;
+}
+
+.nb-card-sm {
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 0 #000000;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes collapsibleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-overlay {
+  animation: modalOverlayIn 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-reveal {
+  animation: collapsibleReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes loaderFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+}
+
+@keyframes loaderCoinPop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+
+@keyframes loaderBarWave {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes loaderTrackSlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-loader-float {
+  animation: loaderFloat 1.6s ease-in-out infinite;
+}
+
+.animate-loader-coin {
+  animation: loaderCoinPop 1.4s ease-in-out infinite;
+}
+
+.animate-loader-bar {
+  animation: loaderBarWave 0.95s ease-in-out infinite;
+}
+
+.animate-loader-track {
+  animation: loaderTrackSlide 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.interactive-card {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+@media (hover: hover) {
+  .interactive-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 #000000;
+  }
+}
+
+.interactive-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 #000000;
+}
+
+.btn-press {
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 100ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

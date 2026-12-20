@@ -1,0 +1,6 @@
+{
+  "name": "CatatKu — Catatan Keuangan Pribadi",
+  "description": "Aplikasi web pencatat keuangan pribadi lengkap untuk memantau saldo dompet, transaksi harian, anggaran bulanan, tagihan, utang piutang, dan target tabungan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
